@@ -1,4 +1,4 @@
-const CACHE='omasali-app-v1.1.0';
+const CACHE='omasali-app-v1.1.1';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{await Promise.all((await caches.keys()).filter(k=>k.startsWith('omasali-app-')&&k!==CACHE).map(k=>caches.delete(k)));await self.clients.claim()})()));
